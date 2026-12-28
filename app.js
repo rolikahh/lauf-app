@@ -2,7 +2,7 @@
   const { Tracker, SPLIT, GAP, pace } = window.Lauf;
   const $ = id => document.getElementById(id);
   const demo = window.laufDemo, now = demo ? demo.now : Date.now;
-  const KEY = 'lauf-app:lauf', RESUME_MS = 10 * 60e3;
+  const KEY = 'lauf-app:lauf', RESUME_MS = 10 * 60e3, MIN_PACE_DIST = 50;
   const tracker = new Tracker();
   let running = false, startedAt = 0, stoppedAt = 0;
   let watchId = null, lastFix = 0, gpsError = '', wakeLock = null, drawn = -1, savedAt = 0;
@@ -13,9 +13,9 @@
     const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
     return h ? `${h}:${two(m)}:${two(s % 60)}` : `${m}:${two(s % 60)}`;
   }
-  function paceText(ms) {
-    const s = Math.round(pace(ms));
-    return s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : '–';
+  function paceText(secPerKm) {
+    const s = Math.round(secPerKm);
+    return s < 6000 ? `${two(Math.floor(s / 60))}:${two(s % 60)}` : '–';
   }
   const km = (m, digits) => (Math.floor(m / 10 + 1e-6) / 100).toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
@@ -26,7 +26,7 @@
       const n = all.length - i;
       if (n < 1) return '<li><span></span><span></span><b></b></li>';
       const ms = all[n - 1];
-      return `<li${i ? '' : ' class="new"'}><span>${km((n - 1) * SPLIT, 1)}–${km(n * SPLIT, 1)} km</span><i style="width:${(best / ms * 100).toFixed(1)}%"></i><b>${paceText(ms)}</b></li>`;
+      return `<li${i ? '' : ' class="new"'}><span>${km((n - 1) * SPLIT, 1)}–${km(n * SPLIT, 1)} km</span><i style="width:${(best / ms * 100).toFixed(1)}%"></i><b>${paceText(pace(ms))}</b></li>`;
     }).join('');
     drawn = all.length;
   }
@@ -40,9 +40,10 @@
   }
 
   function draw() {
-    const t = clock((running ? now() : stoppedAt) - startedAt);
-    $('time').textContent = t;
-    $('time').classList.toggle('long', t.length > 5);
+    const ms = (running ? now() : stoppedAt) - startedAt;
+    $('time').textContent = clock(ms);
+    /* Auf den ersten Metern schwankt der Durchschnitt zu stark */
+    $('pace').textContent = tracker.distance >= MIN_PACE_DIST ? paceText(ms / tracker.distance) : '--:--';
     $('dist').textContent = km(tracker.distance, 2);
     const [text, ok] = gpsText();
     if ($('gps').textContent !== text) $('gps').textContent = text;
@@ -107,6 +108,18 @@
     } catch { /* z. B. Stromsparmodus: Display kann ausgehen */ }
   }
 
+  /* ---------- Hochformat-Sperre ----------
+     Android sperrt über das Manifest. Das iPhone kann das nicht, dort drehen wir die Ansicht zurück. */
+  function lockPortrait() {
+    const turned = matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:560px)').matches;
+    const angle = screen.orientation ? screen.orientation.angle : window.orientation;
+    const right = angle === 270 || angle === -90;
+    document.documentElement.classList.toggle('turn-l', turned && !right);
+    document.documentElement.classList.toggle('turn-r', turned && right);
+  }
+  addEventListener('resize', lockPortrait);
+  addEventListener('orientationchange', lockPortrait);
+
   /* ---------- Bedienung ---------- */
   $('go').addEventListener('click', () => {
     if (running) {
@@ -125,6 +138,6 @@
     else { watch(); if (running) keepAwake(); draw(); }
   });
 
-  restore(); drawButton(); watch(); draw();
+  lockPortrait(); restore(); drawButton(); watch(); draw();
   setInterval(draw, 200);
 }

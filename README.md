@@ -3,7 +3,8 @@
 Einfache Lauf-App fürs Handy im Hochformat, als Web-App ohne Installation und ohne Build-Schritt.
 
 - **Start** beginnt die Messung, der Knopf wird zu **Stopp**. Ein neuer Start beginnt wieder bei null.
-- Zeigt Zeit, Strecke (GPS) und die Pace in min/km für die letzten zehn 200-m-Abschnitte, der neueste oben. Je länger der Balken, desto schneller der Abschnitt.
+- Zeigt Zeit, Strecke (GPS), die Gesamtpace (ab 50 m) und die Pace in min/km für die letzten zehn 200-m-Abschnitte, der neueste oben. Je länger der Balken, desto schneller der Abschnitt.
+- Bleibt im Hochformat: auf Android über das Manifest (installierte App), sonst wird die Ansicht beim Drehen zurückgedreht.
 - Alle Daten bleiben auf dem Handy.
 
 ## Grenzen
