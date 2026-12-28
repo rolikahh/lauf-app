@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lauf-App</title>
-<meta name="version" content="fb7e5587">
+<meta name="version" content="06b9f0ab">
 <meta name="claude:search" content="Eine einfache Lauf-App fürs Handy im Hochformat. Ein Start-Knopf beginnt die Messung und wird zum Stopp-Knopf. Sie zeigt Zeit, Strecke per GPS und die Pace in Minuten je Kilometer insgesamt und für die letzten zehn 200-Meter-Abschnitte, dargestellt als Bahnen einer roten Laufbahn. Lauftracker, Running App, Pace-Messer.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -44,18 +44,24 @@ li b{font-size:min(26px,calc(3.1*var(--h)));font-weight:700;text-align:right}
 li i{height:52%;background:var(--bar);transform-origin:left}
 li.new i{animation:grow .5s ease-out}
 @keyframes grow{from{transform:scaleX(0)}}
-button{width:100%;height:clamp(64px,calc(10.5*var(--h)),92px);border:0;border-radius:18px;background:#fff;color:var(--night);font:700 34px/1 'Saira Condensed','Arial Narrow',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button::before{content:"";width:24px;height:28px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.run button{background:var(--night);color:#fff}
-.run button::before{height:24px;clip-path:none}
-button:active{transform:scale(.98)}
+.act{display:flex;gap:12px}
+#music{flex:0 0 36%;display:grid;align-content:center;gap:5px;padding:0 4px;background:none;border:3px solid #fff;border-radius:18px;color:#fff;font:500 16px/1.05 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#music b{font-size:26px;font-weight:700}
+#music.playing{background:var(--lane)}
+/* Anmelden verlässt die Seite: während der Messung nicht anbieten */
+#music[hidden],.run #music.login{display:none}
+#go{flex:1;height:clamp(64px,calc(10.5*var(--h)),92px);border:0;border-radius:18px;background:#fff;color:var(--night);font:700 34px/1 'Saira Condensed','Arial Narrow',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#go::before{content:"";width:24px;height:28px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.run #go{background:var(--night);color:#fff}
+.run #go::before{height:24px;clip-path:none}
+#go:active{transform:scale(.98)}
 button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
 /* Hochformat-Sperre: Dreht das Handy die Seite trotzdem, dreht app.js sie hiermit zurück. */
 .turn-l,.turn-r{--w:1vh;--h:1vw;overflow:hidden}
 .turn-l .app,.turn-r .app{position:fixed;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;min-height:0;max-width:none;margin:0}
 .turn-l .app{transform:translate(-50%,-50%) rotate(-90deg);padding:max(12px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom))}
 .turn-r .app{transform:translate(-50%,-50%) rotate(90deg);padding:max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-top))}
-@media(prefers-reduced-motion:reduce){li.new i{animation:none}button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){li.new i{animation:none}#go:active{transform:none}}
 </style>
 </head>
 <body>
@@ -70,12 +76,16 @@ button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
     <h1 id="h"><span>Letzte 10 × 200 m</span><span>Pace min/km</span></h1>
     <ol id="lanes"></ol>
   </section>
-  <button id="go" type="button">Start</button>
+  <div class="act">
+    <button id="music" type="button" hidden><b>Musik</b><span></span></button>
+    <button id="go" type="button">Start</button>
+  </div>
 </main>
-<script src="tracker.js?v=fb7e5587"></script>
+<script src="tracker.js?v=06b9f0ab"></script>
 <script>
-if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=fb7e5587"><\/script>');
+if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=06b9f0ab"><\/script>');
 </script>
-<script src="app.js?v=fb7e5587"></script>
+<script src="spotify.js?v=06b9f0ab"></script>
+<script src="app.js?v=06b9f0ab"></script>
 </body>
 </html>

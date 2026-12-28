@@ -124,6 +124,7 @@
      Browser halten die Seite bis zu zehn Minuten im Zwischenspeicher. Deshalb beim Öffnen am Speicher
      vorbei nachsehen und bei Bedarf neu laden, aber nie während einer Messung. */
   async function update() {
+    await window.laufMusik; // eine laufende Spotify-Anmeldung nicht unterbrechen
     if (demo || running) return;
     const versionOf = html => (html.match(/name="version" content="(\w+)"/) || [])[1];
     const mine = document.querySelector('meta[name=version]').content;

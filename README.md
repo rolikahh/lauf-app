@@ -4,6 +4,7 @@ Einfache Lauf-App fürs Handy im Hochformat, als Web-App ohne Installation und o
 
 - **Start** beginnt die Messung, der Knopf wird zu **Stopp**. Ein neuer Start beginnt wieder bei null.
 - Zeigt Zeit, Strecke (GPS), die Gesamtpace (ab 50 m) und die Pace in min/km für die letzten zehn 200-m-Abschnitte, der neueste oben. Je länger der Balken, desto schneller der Abschnitt.
+- Musik-Knopf: spielt eine feste Spotify-Playlist direkt in der App. Braucht Spotify Premium und eine Client-ID in `spotify.js`.
 - Bleibt im Hochformat: auf Android über das Manifest (installierte App), sonst wird die Ansicht beim Drehen zurückgedreht.
 - Alle Daten bleiben auf dem Handy.
 
@@ -22,6 +23,7 @@ Beim Öffnen sieht die App nach, ob es eine neue Version gibt, und lädt sie sel
 | `index.html` | Aufbau und Gestaltung |
 | `app.js` | Anzeige, Knopf, GPS, Display-Sperre |
 | `tracker.js` | Messlogik: GPS-Glättung, Strecke, Abschnitte |
+| `spotify.js` | Musik-Knopf: Anmeldung und Wiedergabe über Spotify |
 | `demo.js` | simulierter Lauf, aufrufbar über `index.html#demo` |
 | `version.js` | trägt die Version in `index.html` ein: vor jedem Veröffentlichen `node version.js` ausführen |
 | `test/` | Tests der Messlogik: `node --test` |
