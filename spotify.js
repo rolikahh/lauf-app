@@ -24,6 +24,9 @@
     button.querySelector('b').textContent = playing ? 'Pause' : 'Musik';
     button.querySelector('span').textContent = note || (!auth ? 'Spotify verbinden' : device || remote ? 'Spotify' : 'verbindet …');
   }
+  /* Genauer Grund in einer Zeile über den Knöpfen; ohne Text verschwindet sie */
+  const info = document.getElementById('musicinfo');
+  function explain(text) { info.textContent = text || ''; info.hidden = !text; }
   const say = text => { note = text; draw(); };
 
   /* ---------- Anmeldung (Authorization Code mit PKCE, ohne Server) ---------- */
@@ -92,7 +95,8 @@
       draw();
     });
     player.addListener('autoplay_failed', () => { playing = false; say('Nochmal tippen'); });
-    player.addListener('account_error', () => say('Premium nötig'));
+    player.addListener('account_error', e => { explain(`Spotify meldet: ${e.message}`); say('Premium nötig'); });
+    player.addListener('playback_error', e => { explain(`Spotify meldet: ${e.message} [Wiedergabe]`); say('Nochmal tippen'); });
     player.addListener('authentication_error', logout);
     /* Browser kann nicht selbst abspielen: stattdessen die Spotify-App auf dem Handy steuern */
     player.addListener('initialization_error', () => { remote = true; device = null; draw(); });
@@ -102,7 +106,13 @@
     const res = await fetch('https://api.spotify.com/v1/me/player' + path, {
       method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body)
     });
-    if (!res.ok) throw Object.assign(new Error('Spotify'), { status: res.status });
+    if (!res.ok) {
+      /* Meist JSON mit message und reason, bei nicht eingetragenen Konten aber reiner Text */
+      const text = await res.text();
+      let error = {};
+      try { error = JSON.parse(text).error || {}; } catch { /* reiner Text */ }
+      throw Object.assign(new Error(error.message || text.slice(0, 200) || 'ohne Begründung'), { status: res.status, reason: error.reason || '', step: `${method} ${path.split('?')[0] || '/'}` });
+    }
     return res;
   }
   async function start() {
@@ -114,23 +124,41 @@
     }
     const play = () => api('PUT', `/play?device_id=${encodeURIComponent(target)}`, { context_uri: CONTEXT });
     /* Ein frisch verbundener Player ist bei Spotify manchmal erst nach einem Moment bekannt */
-    try { await play(); } catch (e) { if (e.status !== 404) throw e; await sleep(1200); await play(); }
+    try { await play(); }
+    catch (e) {
+      const restricted = e.status === 403 && /restriction/i.test(e.message);
+      if (e.status !== 404 && !restricted) throw e;
+      /* Abgelehnt, oft weil gerade ein anderes Gerät dran ist: Wiedergabe erst hierher holen, dann neu starten */
+      if (restricted) await api('PUT', '', { device_ids: [target], play: false }).catch(() => {});
+      await sleep(1200);
+      await play();
+    }
     started = true;
     if (remote) playing = true;
+  }
+  /* Kurzer Hinweis auf dem Knopf, Originalmeldung von Spotify darüber */
+  function fail(e) {
+    if (!auth) return;
+    if (!e.status) { note = 'Kein Internet'; return; }
+    if (/not registered|developer dashboard/i.test(e.message)) note = 'Konto eintragen';
+    else if (e.reason === 'PREMIUM_REQUIRED') note = 'Premium nötig';
+    else if (/scope/i.test(e.message)) { logout(); note = 'Neu verbinden'; }
+    else note = e.status === 403 ? 'Abgelehnt' : 'Nochmal tippen';
+    explain(`Spotify meldet: ${e.status} ${e.message}${e.reason ? ` (${e.reason})` : ''} [${e.step || 'Anmeldung'}, ${remote ? 'Spotify-App' : 'Lauf-App'}]`);
   }
   button.addEventListener('click', async () => {
     if (!auth) { login(); return; }
     if (player) player.activateElement(); // muss direkt im Tippen passieren, sonst bleibt das iPhone stumm
     if (busy) return;
     if (!device && !remote) { if (player) player.connect(); else loadPlayer(); return; }
-    busy = true; say('');
+    busy = true; explain(''); say('');
     try {
       if (remote && playing) { await api('PUT', '/pause'); playing = false; }
       else if (playing) await player.pause();
       else if (started && remote) { await api('PUT', '/play'); playing = true; }
       else if (started) await player.resume();
       else await start();
-    } catch (e) { if (auth) note = e.status === 403 ? 'Nicht erlaubt' : 'Nochmal tippen'; }
+    } catch (e) { fail(e); }
     busy = false; draw();
   });
 

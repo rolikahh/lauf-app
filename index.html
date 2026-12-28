@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lauf-App</title>
-<meta name="version" content="3805aad1">
+<meta name="version" content="9db26f54">
 <meta name="claude:search" content="Eine einfache Lauf-App fürs Handy im Hochformat. Ein Start-Knopf beginnt die Messung und wird zum Stopp-Knopf. Sie zeigt Zeit, Strecke per GPS und die Pace in Minuten je Kilometer insgesamt und für die letzten zehn 200-Meter-Abschnitte, dargestellt als Bahnen einer roten Laufbahn. Lauftracker, Running App, Pace-Messer.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -44,7 +44,9 @@ li b{font-size:min(26px,calc(3.1*var(--h)));font-weight:700;text-align:right}
 li i{height:52%;background:var(--bar);transform-origin:left}
 li.new i{animation:grow .5s ease-out}
 @keyframes grow{from{transform:scaleX(0)}}
-.act{display:flex;gap:12px}
+.act{display:flex;flex-wrap:wrap;gap:10px 12px}
+#musicinfo{flex:1 0 100%;margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+#musicinfo[hidden]{display:none}
 #music{flex:0 0 36%;display:grid;align-content:center;gap:5px;padding:0 4px;background:none;border:3px solid #fff;border-radius:18px;color:#fff;font:500 16px/1.05 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #music b{font-size:26px;font-weight:700}
 #music.playing{background:var(--lane)}
@@ -77,15 +79,16 @@ button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
     <ol id="lanes"></ol>
   </section>
   <div class="act">
+    <p id="musicinfo" role="alert" hidden></p>
     <button id="music" type="button" hidden><b>Musik</b><span></span></button>
     <button id="go" type="button">Start</button>
   </div>
 </main>
-<script src="tracker.js?v=3805aad1"></script>
+<script src="tracker.js?v=9db26f54"></script>
 <script>
-if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=3805aad1"><\/script>');
+if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=9db26f54"><\/script>');
 </script>
-<script src="spotify.js?v=3805aad1"></script>
-<script src="app.js?v=3805aad1"></script>
+<script src="spotify.js?v=9db26f54"></script>
+<script src="app.js?v=9db26f54"></script>
 </body>
 </html>
