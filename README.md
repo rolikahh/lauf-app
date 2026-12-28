@@ -1,0 +1,21 @@
+# Lauf-App
+
+Einfache Lauf-App fürs Handy im Hochformat, als Web-App ohne Installation und ohne Build-Schritt.
+
+- **Start** beginnt die Messung, der Knopf wird zu **Stopp**. Ein neuer Start beginnt wieder bei null.
+- Zeigt Zeit, Strecke (GPS) und die Pace in min/km für die letzten zehn 200-m-Abschnitte, der neueste oben. Je länger der Balken, desto schneller der Abschnitt.
+- Alle Daten bleiben auf dem Handy.
+
+## Grenzen
+
+Browser liefern nur dann GPS, wenn die App sichtbar ist. Die App hält das Display deshalb während der Messung an. Wird das Handy gesperrt, läuft die Zeit weiter, und die fehlende Strecke wird danach als gerade Linie ergänzt.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Aufbau und Gestaltung |
+| `app.js` | Anzeige, Knopf, GPS, Display-Sperre |
+| `tracker.js` | Messlogik: GPS-Glättung, Strecke, Abschnitte |
+| `demo.js` | simulierter Lauf, aufrufbar über `index.html#demo` |
+| `test/` | Tests der Messlogik: `node --test` |
