@@ -33,4 +33,4 @@ Bisher nur mit einem nachgestellten Spotify im Browser getestet.
 - Läuft der Ton in der App vom Home-Bildschirm, vor allem auf dem iPhone?
 - Kommt die Anmeldung dort sauber in die App zurück?
 - Bleiben Musik und GPS über einen ganzen Lauf stabil?
-- Erste Meldung auf dem Handy war ein 403 beim Abspielen. Den genauen Grund zeigt die App jetzt über den Knöpfen an. Häufig: Konto im Dashboard unter „User Management“ nicht eingetragen, kein passendes Premium, oder „Restriction violated“, wenn ein anderes Gerät gerade spielt.
+- Meldung „the user may not be registered“ (403): Der Besitzer der Spotify-App ist laut Spotify immer zugelassen. Sie heißt also meist, dass in der Lauf-App ein anderes Konto angemeldet ist als im Dashboard. Die App bietet dann den Kontowechsel an. Bei anderen Konten muss die E-Mail unter „User Management“ exakt stimmen.

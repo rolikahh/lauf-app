@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lauf-App</title>
-<meta name="version" content="9db26f54">
+<meta name="version" content="294272ee">
 <meta name="claude:search" content="Eine einfache Lauf-App fürs Handy im Hochformat. Ein Start-Knopf beginnt die Messung und wird zum Stopp-Knopf. Sie zeigt Zeit, Strecke per GPS und die Pace in Minuten je Kilometer insgesamt und für die letzten zehn 200-Meter-Abschnitte, dargestellt als Bahnen einer roten Laufbahn. Lauftracker, Running App, Pace-Messer.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -47,6 +47,8 @@ li.new i{animation:grow .5s ease-out}
 .act{display:flex;flex-wrap:wrap;gap:10px 12px}
 #musicinfo{flex:1 0 100%;margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 #musicinfo[hidden]{display:none}
+#relogin{flex:1 0 100%;min-height:48px;border:0;border-radius:12px;background:var(--bar);color:var(--night);font:600 19px/1.1 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer}
+#relogin[hidden],.run #relogin{display:none}
 #music{flex:0 0 36%;display:grid;align-content:center;gap:5px;padding:0 4px;background:none;border:3px solid #fff;border-radius:18px;color:#fff;font:500 16px/1.05 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #music b{font-size:26px;font-weight:700}
 #music.playing{background:var(--lane)}
@@ -58,6 +60,8 @@ li.new i{animation:grow .5s ease-out}
 .run #go::before{height:24px;clip-path:none}
 #go:active{transform:scale(.98)}
 button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
+/* iOS zeichnet in Apps vom Home-Bildschirm den Streifen unter der Statusleiste unscharf: Inhalt tiefer beginnen */
+@supports (-webkit-touch-callout:none){@media(display-mode:standalone){.app{padding-top:calc(env(safe-area-inset-top) + 30px)}}}
 /* Hochformat-Sperre: Dreht das Handy die Seite trotzdem, dreht app.js sie hiermit zurück. */
 .turn-l,.turn-r{--w:1vh;--h:1vw;overflow:hidden}
 .turn-l .app,.turn-r .app{position:fixed;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;min-height:0;max-width:none;margin:0}
@@ -80,15 +84,16 @@ button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
   </section>
   <div class="act">
     <p id="musicinfo" role="alert" hidden></p>
+    <button id="relogin" type="button" hidden>Mit anderem Spotify-Konto anmelden</button>
     <button id="music" type="button" hidden><b>Musik</b><span></span></button>
     <button id="go" type="button">Start</button>
   </div>
 </main>
-<script src="tracker.js?v=9db26f54"></script>
+<script src="tracker.js?v=294272ee"></script>
 <script>
-if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=9db26f54"><\/script>');
+if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=294272ee"><\/script>');
 </script>
-<script src="spotify.js?v=9db26f54"></script>
-<script src="app.js?v=9db26f54"></script>
+<script src="spotify.js?v=294272ee"></script>
+<script src="app.js?v=294272ee"></script>
 </body>
 </html>

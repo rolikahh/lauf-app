@@ -26,20 +26,21 @@
   }
   /* Genauer Grund in einer Zeile über den Knöpfen; ohne Text verschwindet sie */
   const info = document.getElementById('musicinfo');
-  function explain(text) { info.textContent = text || ''; info.hidden = !text; }
+  const relogin = document.getElementById('relogin');
+  function explain(text, wrongAccount) { info.textContent = text || ''; info.hidden = !text; relogin.hidden = !wrongAccount; }
   const say = text => { note = text; draw(); };
 
   /* ---------- Anmeldung (Authorization Code mit PKCE, ohne Server) ---------- */
   const base64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const random = () => base64url(crypto.getRandomValues(new Uint8Array(48)));
 
-  async function login() {
+  async function login(chooseAccount) {
     const verifier = random(), state = random();
     const challenge = base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
     write(KEY_LOGIN, { verifier, state });
     location.assign('https://accounts.spotify.com/authorize?' + new URLSearchParams({
       client_id: CLIENT_ID, response_type: 'code', redirect_uri: redirectUri, scope: SCOPES, state,
-      code_challenge_method: 'S256', code_challenge: challenge
+      code_challenge_method: 'S256', code_challenge: challenge, show_dialog: !!chooseAccount // zeigt das Konto und „Nicht du?“
     }));
   }
   async function requestToken(params) {
@@ -140,12 +141,18 @@
   function fail(e) {
     if (!auth) return;
     if (!e.status) { note = 'Kein Internet'; return; }
-    if (/not registered|developer dashboard/i.test(e.message)) note = 'Konto eintragen';
-    else if (e.reason === 'PREMIUM_REQUIRED') note = 'Premium nötig';
+    /* Der Besitzer der Spotify-App ist immer zugelassen. Kommt das trotzdem, ist hier ein anderes Konto angemeldet. */
+    if (/registered/i.test(e.message)) {
+      note = 'Falsches Konto';
+      explain('Spotify lässt das angemeldete Konto nicht zu. Melde dich mit dem Konto an, mit dem du das Dashboard nutzt.', true);
+      return;
+    }
+    if (e.reason === 'PREMIUM_REQUIRED') note = 'Premium nötig';
     else if (/scope/i.test(e.message)) { logout(); note = 'Neu verbinden'; }
     else note = e.status === 403 ? 'Abgelehnt' : 'Nochmal tippen';
     explain(`Spotify meldet: ${e.status} ${e.message}${e.reason ? ` (${e.reason})` : ''} [${e.step || 'Anmeldung'}, ${remote ? 'Spotify-App' : 'Lauf-App'}]`);
   }
+  relogin.addEventListener('click', () => login(true));
   button.addEventListener('click', async () => {
     if (!auth) { login(); return; }
     if (player) player.activateElement(); // muss direkt im Tippen passieren, sonst bleibt das iPhone stumm
