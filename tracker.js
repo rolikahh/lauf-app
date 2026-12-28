@@ -33,9 +33,16 @@
     reset(startTime) {
       this.running = startTime !== null;
       this.distance = 0; this.splits = []; this.splitStart = startTime;
-      this.anchor = this.running && this.kx && startTime - this.t < GAP * 1000
-        ? { x: this.kx.x, y: this.ky.x, t: startTime } : null;
+      this.anchor = this.running ? this.here(startTime) : null;
     }
+    /* Nach einer Pause weitermessen: Zeit und Weg der Pause zählen nicht */
+    resume(stopTime, t) {
+      this.running = true;
+      this.splitStart += t - stopTime;
+      this.anchor = this.here(t);
+    }
+    /* Aktueller Ort als Startpunkt, falls das GPS-Signal frisch ist */
+    here(t) { return this.kx && t - this.t < GAP * 1000 ? { x: this.kx.x, y: this.ky.x, t } : null; }
     stop() { this.running = false; }
 
     /* GPS-Punkt verarbeiten; t in Millisekunden. Gibt zurück, ob der Punkt brauchbar war. */

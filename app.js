@@ -52,9 +52,19 @@
     if (running && now() - savedAt > 3000) save();
   }
 
+  /* „Neuer Lauf“ löscht die Ergebnisse, deshalb erst beim zweiten Tippen */
+  let asked = false, askTimer = 0;
+  function askNew(on) {
+    clearTimeout(askTimer);
+    asked = on;
+    $('new').textContent = on ? 'Ergebnisse löschen? Nochmal tippen' : 'Neuer Lauf';
+    if (on) askTimer = setTimeout(askNew, 4000, false);
+  }
   function drawButton() {
     $('app').classList.toggle('run', running);
-    $('go').textContent = running ? 'Stopp' : 'Start';
+    $('go').textContent = running ? 'Stopp' : startedAt ? 'Weiter' : 'Start';
+    $('new').hidden = running || !startedAt;
+    askNew(false);
   }
 
   /* ---------- Lauf sichern, falls das Handy die Seite neu lädt ---------- */
@@ -146,10 +156,18 @@
       tracker.stop();
       if (wakeLock) wakeLock.release();
     } else {
-      running = true; startedAt = now();
-      tracker.reset(startedAt);
+      const t = now();
+      running = true;
+      if (startedAt) { startedAt += t - stoppedAt; tracker.resume(stoppedAt, t); }
+      else { startedAt = t; tracker.reset(t); }
       watch(); keepAwake();
     }
+    save(); drawButton(); draw();
+  });
+  $('new').addEventListener('click', () => {
+    if (!asked) { askNew(true); return; }
+    startedAt = stoppedAt = 0;
+    tracker.reset(null);
     save(); drawButton(); draw();
   });
   document.addEventListener('visibilitychange', () => {

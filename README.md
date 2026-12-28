@@ -2,7 +2,7 @@
 
 Einfache Lauf-App fürs Handy im Hochformat, als Web-App ohne Installation und ohne Build-Schritt.
 
-- **Start** beginnt die Messung, der Knopf wird zu **Stopp**. Ein neuer Start beginnt wieder bei null.
+- **Start** beginnt die Messung, der Knopf wird zu **Stopp**. Danach setzt **Weiter** den Lauf fort, die Pause zählt nicht mit. **Neuer Lauf** löscht die Ergebnisse, nach einer Rückfrage.
 - Zeigt Zeit, Strecke (GPS), die Gesamtpace (ab 50 m) und die Pace in min/km für die letzten zehn 200-m-Abschnitte, der neueste oben. Je länger der Balken, desto schneller der Abschnitt.
 - Musik-Knopf: spielt eine feste Spotify-Playlist direkt in der App. Braucht Spotify Premium (siehe `SPOTIFY.md`).
 - Bleibt im Hochformat: auf Android über das Manifest (installierte App), sonst wird die Ansicht beim Drehen zurückgedreht.

@@ -60,3 +60,18 @@ test('Neustart setzt alles zurück, Bewegung ohne Messung zählt nicht', () => {
   k.reset(T + 240000);
   assert.equal(k.distance, 0); assert.equal(k.splits.length, 0);
 });
+
+test('Weiter nach einer Pause: Zeit und Weg der Pause zählen nicht', () => {
+  for (const frisch of [true, false]) {
+    const k = new Tracker(); k.add(fix(0, 0, T)); k.reset(T);
+    for (let s = 1; s <= 100; s++) k.add(fix(s * 3, 0, T + s * 1000));
+    k.stop();
+    /* 100 s Pause, dabei 80 m gegangen, mit oder ohne GPS-Empfang */
+    if (frisch) for (let s = 101; s <= 200; s++) k.add(fix(300 + (s - 100) * .8, 0, T + s * 1000));
+    k.resume(T + 100000, T + 200000);
+    for (let s = 201; s <= 300; s++) k.add(fix(380 + (s - 200) * 3, 0, T + s * 1000));
+    assert.ok(Math.abs(k.distance - 600) < 15, `${k.distance}`);
+    for (const ms of k.splits) assert.ok(Math.abs(pace(ms) - 1000 / 3) < 25, `${pace(ms)}`);
+    assert.ok(k.splits.length >= 2);
+  }
+});

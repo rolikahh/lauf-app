@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lauf-App</title>
-<meta name="version" content="609aa5a8">
+<meta name="version" content="f7554ea5">
 <meta name="claude:search" content="Eine einfache Lauf-App fürs Handy im Hochformat. Ein Start-Knopf beginnt die Messung und wird zum Stopp-Knopf. Sie zeigt Zeit, Strecke per GPS und die Pace in Minuten je Kilometer insgesamt und für die letzten zehn 200-Meter-Abschnitte, dargestellt als Bahnen einer roten Laufbahn. Lauftracker, Running App, Pace-Messer.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -49,6 +49,8 @@ li.new i{animation:grow .5s ease-out}
 #musicinfo[hidden]{display:none}
 #relogin{flex:1 0 100%;min-height:48px;border:0;border-radius:12px;background:var(--bar);color:var(--night);font:600 19px/1.1 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer}
 #relogin[hidden],.run #relogin{display:none}
+#new{flex:1 0 100%;min-height:46px;margin-bottom:6px;border:2px solid #fff;border-radius:12px;background:none;color:#fff;font:600 19px/1.1 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#new[hidden]{display:none}
 #music{flex:0 0 36%;display:grid;align-content:center;gap:5px;padding:0 4px;background:none;border:3px solid #fff;border-radius:18px;color:#fff;font:500 16px/1.05 'Saira Condensed','Arial Narrow',system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #music b{font-size:26px;font-weight:700}
 #music.playing{background:var(--lane)}
@@ -85,15 +87,16 @@ button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
   <div class="act">
     <p id="musicinfo" role="alert" hidden></p>
     <button id="relogin" type="button" hidden>Mit anderem Spotify-Konto anmelden</button>
+    <button id="new" type="button" hidden>Neuer Lauf</button>
     <button id="music" type="button" hidden><b>Musik</b><span></span></button>
     <button id="go" type="button">Start</button>
   </div>
 </main>
-<script src="tracker.js?v=609aa5a8"></script>
+<script src="tracker.js?v=f7554ea5"></script>
 <script>
-if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=609aa5a8"><\/script>');
+if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=f7554ea5"><\/script>');
 </script>
-<script src="spotify.js?v=609aa5a8"></script>
-<script src="app.js?v=609aa5a8"></script>
+<script src="spotify.js?v=f7554ea5"></script>
+<script src="app.js?v=f7554ea5"></script>
 </body>
 </html>
