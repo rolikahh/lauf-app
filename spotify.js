@@ -144,7 +144,12 @@
     /* Der Besitzer der Spotify-App ist immer zugelassen. Kommt das trotzdem, ist hier ein anderes Konto angemeldet. */
     if (/registered/i.test(e.message)) {
       note = 'Falsches Konto';
-      explain('Spotify lässt das angemeldete Konto nicht zu. Melde dich mit dem Konto an, mit dem du das Dashboard nutzt.', true);
+      const tell = who => explain(`Spotify lässt das angemeldete Konto${who} nicht zu. Melde dich mit dem Konto an, mit dem du das Dashboard nutzt.`, true);
+      tell('');
+      /* Kontoname, soweit Spotify ihn trotzdem herausgibt */
+      fetch('https://api.spotify.com/v1/me', { headers: { Authorization: `Bearer ${auth.access}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(me => { if (me && !relogin.hidden) tell(` „${me.email || me.display_name || me.id}“`); }, () => {});
       return;
     }
     if (e.reason === 'PREMIUM_REQUIRED') note = 'Premium nötig';
