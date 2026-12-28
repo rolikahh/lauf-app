@@ -2,7 +2,7 @@
 {
   /* Client-ID der eigenen Spotify-App (developer.spotify.com/dashboard). Sie ist öffentlich, das Client-Secret
      gehört nicht hierher. Leer: kein Knopf. */
-  const CLIENT_ID = '';
+  const CLIENT_ID = '1257a728971845a9910a82aa585cc2a5';
   const PLAYLIST = 'https://open.spotify.com/playlist/2b7y80ZaZ0R658RsqpYDZH';
 
   const SCOPES = 'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';

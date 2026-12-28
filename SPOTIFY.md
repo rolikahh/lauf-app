@@ -1,14 +1,12 @@
-# Spotify-Einbindung (vertagt am 28.12.2026)
+# Spotify-Einbindung
 
-Der Musik-Knopf ist fertig vorbereitet, aber nicht online. Er liegt nur in diesem Branch (`spotify`).
-
-## Was er tut
+## Was der Musik-Knopf tut
 
 - Ein Tipp auf „Musik“ spielt die Playlist direkt in der Lauf-App, ein weiterer pausiert. Das GPS läuft weiter, weil die App vorn bleibt.
 - Playlist: https://open.spotify.com/playlist/2b7y80ZaZ0R658RsqpYDZH
-- Ein einfacher Link zur Playlist kommt nicht infrage: Er öffnet sie nur und startet sie nicht. Roland möchte den Knopf nur mit automatischer Wiedergabe.
+- Ein einfacher Link zur Playlist kommt nicht infrage: Er öffnet sie nur und startet sie nicht. Gewünscht ist automatische Wiedergabe.
 
-## Was noch fehlt: die Client-ID
+## Registrierung bei Spotify
 
 Voraussetzung ist Spotify Premium (vorhanden, ein reines Handy-Premium reicht nicht).
 
@@ -16,15 +14,11 @@ Voraussetzung ist Spotify Premium (vorhanden, ein reines Handy-Premium reicht ni
 2. „Create app“, Name und Beschreibung sind frei.
 3. Redirect URI, genau so, mit Schrägstrich am Ende: `https://rolikahh.github.io/lauf-app/`
 4. Falls nach APIs gefragt wird: „Web API“ und „Web Playback SDK“.
-5. Speichern und die Client-ID von der Übersichtsseite kopieren. Das Client Secret wird nicht gebraucht und gehört nicht in den Code.
+5. Speichern. Die Client-ID von der Übersichtsseite steht in `spotify.js` bei `CLIENT_ID`. Ist sie leer, bleibt der Knopf ausgeblendet. Das Client Secret wird nicht gebraucht und gehört nicht in den Code.
 
-## Einschalten
+## Anmelden
 
-1. `main` in diesen Branch holen und Konflikte lösen.
-2. Client-ID in `spotify.js` bei `CLIENT_ID` eintragen. Ohne sie bleibt der Knopf ausgeblendet.
-3. `node version.js`, dann `node --test`.
-4. Nach `main` übernehmen. GitHub Pages veröffentlicht von dort.
-5. In der App vor dem Lauf auf „Musik“ tippen und bei Spotify anmelden. Das ist etwa alle sechs Monate wieder nötig.
+In der App vor dem Lauf auf „Musik“ tippen und bei Spotify anmelden. Das ist etwa alle sechs Monate wieder nötig.
 
 ## Technik
 
@@ -40,7 +34,3 @@ Bisher nur mit einem nachgestellten Spotify im Browser getestet.
 - Kommt die Anmeldung dort sauber in die App zurück?
 - Bleiben Musik und GPS über einen ganzen Lauf stabil?
 - Muss das eigene Konto im Dashboard unter „User Management“ eingetragen sein?
-
-## Außerdem in diesem Branch
-
-Die Schrift wird mitgeliefert (`fonts/`). Auf `main` kommt sie von Google Fonts. Fehlt sie dort ohne Netz, überlappt „Gesamtpace“ mit der großen Zahl.
