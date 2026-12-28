@@ -120,6 +120,24 @@
   addEventListener('resize', lockPortrait);
   addEventListener('orientationchange', lockPortrait);
 
+  /* ---------- Neue Version ----------
+     Browser halten die Seite bis zu zehn Minuten im Zwischenspeicher. Deshalb beim Öffnen am Speicher
+     vorbei nachsehen und bei Bedarf neu laden, aber nie während einer Messung. */
+  async function update() {
+    if (demo || running) return;
+    const versionOf = html => (html.match(/name="version" content="(\w+)"/) || [])[1];
+    const mine = document.querySelector('meta[name=version]').content;
+    try {
+      const page = location.pathname, res = await fetch(`${page}?t=${Date.now()}`, { cache: 'no-store' });
+      const latest = res.ok && versionOf(await res.text());
+      if (!latest || latest === mine || sessionStorage.getItem('lauf-app:update') === latest) return;
+      await fetch(page, { cache: 'reload' });
+      if (running) return;
+      sessionStorage.setItem('lauf-app:update', latest); // höchstens ein Versuch je Version
+      location.reload();
+    } catch { /* offline: vorhandene Version benutzen */ }
+  }
+
   /* ---------- Bedienung ---------- */
   $('go').addEventListener('click', () => {
     if (running) {
@@ -135,9 +153,9 @@
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (running) save(); else unwatch(); }
-    else { watch(); if (running) keepAwake(); draw(); }
+    else { watch(); if (running) keepAwake(); draw(); update(); }
   });
 
-  lockPortrait(); restore(); drawButton(); watch(); draw();
+  lockPortrait(); restore(); drawButton(); watch(); draw(); update();
   setInterval(draw, 200);
 }

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lauf-App</title>
+<meta name="version" content="fb7e5587">
 <meta name="claude:search" content="Eine einfache Lauf-App fürs Handy im Hochformat. Ein Start-Knopf beginnt die Messung und wird zum Stopp-Knopf. Sie zeigt Zeit, Strecke per GPS und die Pace in Minuten je Kilometer insgesamt und für die letzten zehn 200-Meter-Abschnitte, dargestellt als Bahnen einer roten Laufbahn. Lauftracker, Running App, Pace-Messer.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -71,10 +72,10 @@ button:focus-visible{outline:4px solid var(--bar);outline-offset:3px}
   </section>
   <button id="go" type="button">Start</button>
 </main>
-<script src="tracker.js"></script>
+<script src="tracker.js?v=fb7e5587"></script>
 <script>
-if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js"><\/script>');
+if (location.hash === '#demo' || document.documentElement.hasAttribute('data-demo')) document.write('<script src="demo.js?v=fb7e5587"><\/script>');
 </script>
-<script src="app.js"></script>
+<script src="app.js?v=fb7e5587"></script>
 </body>
 </html>

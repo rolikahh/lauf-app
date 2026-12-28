@@ -11,6 +11,10 @@ Einfache Lauf-App fürs Handy im Hochformat, als Web-App ohne Installation und o
 
 Browser liefern nur dann GPS, wenn die App sichtbar ist. Die App hält das Display deshalb während der Messung an. Wird das Handy gesperrt, läuft die Zeit weiter, und die fehlende Strecke wird danach als gerade Linie ergänzt.
 
+## Neue Versionen
+
+Beim Öffnen sieht die App nach, ob es eine neue Version gibt, und lädt sie selbst. Während einer Messung passiert das nie.
+
 ## Dateien
 
 | Datei | Inhalt |
@@ -19,4 +23,5 @@ Browser liefern nur dann GPS, wenn die App sichtbar ist. Die App hält das Displ
 | `app.js` | Anzeige, Knopf, GPS, Display-Sperre |
 | `tracker.js` | Messlogik: GPS-Glättung, Strecke, Abschnitte |
 | `demo.js` | simulierter Lauf, aufrufbar über `index.html#demo` |
+| `version.js` | trägt die Version in `index.html` ein: vor jedem Veröffentlichen `node version.js` ausführen |
 | `test/` | Tests der Messlogik: `node --test` |
